@@ -1,0 +1,29 @@
+# dipendenze e output di build
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+
+# segreti e certificati di firma: non vanno mai pubblicati
+*.key
+*.pem
+*.pfx
+*.pass
+.env
+.env.*
+
+# file di rilascio (si pubblicano sul sito o tra le release, non nel repository)
+release/
+website/downloads/
+website/latest.json
+
+# varie
+*.log
+*.tmp
+.claude/
+.DS_Store
+Thumbs.db
+
+# editor
+.vscode/
+.idea/
