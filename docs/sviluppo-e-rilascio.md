@@ -52,7 +52,7 @@ Il progetto è sotto licenza MIT (`LICENSE`).
 
 I tag Open Graph e Twitter in testa alla pagina decidono l'anteprima su WhatsApp e social. Usano indirizzi assoluti: se il sito cambia dominio vanno aggiornati. `og.png` è 1200×630; dopo averlo cambiato i social possono mostrare ancora per un po' quello vecchio.
 
-Dalla stessa cartella sono serviti anche gli aggiornamenti automatici: `website/latest.json` e `website/downloads/` (non sono nel repository: contengono file di rilascio, ignorati da git).
+Gli aggiornamenti automatici non passano più dal sito ma dalle release di GitHub (vedi sotto). `website/downloads/` e `website/latest.json` sono copie locali facoltative, ignorate da git.
 
 La galleria in cima usa schermate reali dell'app in `website/shots/` (`chat`; `pick`, la scelta del modello da caricare, `?pick`; `search`, la scheda Cerca; `models`, i modelli scaricati; `settings`; ciascuna in versione `-dark` e `-light`, scelta in base al tema del visitatore). Sono state generate con `pnpm dev` (dati di esempio di `mock.ts`) a 1180×780 px, scala 2×: per aggiornarle dopo un cambio grafico va ripetuta la cattura con gli stessi nomi. Per `search` conviene far restituire al mock, solo durante la cattura, i soli modelli di esempio (senza le copie numerate usate per provare lo scorrimento), e anche per `pick` conviene non far restituire il logo finto, così compaiono le iniziali.
 
@@ -140,7 +140,7 @@ All'avvio l'app controlla l'endpoint `plugins.updater.endpoints` e, a richiesta,
 
 Per pubblicare una versione: aumentare `version` in `tauri.conf.json`, `src-tauri/Cargo.toml` e `package.json`, fare la build, caricare l'installer, aggiornare il JSON con la firma del nuovo `.sig`.
 
-I file da caricare di ogni versione si raccolgono in `release/<versione>/`: installer, `.sig`, `latest.json` e `note.md` con le novità. Per pubblicare, `latest.json` e l'installer vanno copiati in `website/` e `website/downloads/`. Anche `release/` è ignorata da git: gli installer non vanno nel repository, si pubblicano sul sito o tra le release di GitHub.
+I file da caricare di ogni versione si raccolgono in `release/<versione>/`: installer, `.sig`, `latest.json` e `note.md` con le novità. Per pubblicare si crea una release su GitHub (tag `v<versione>`) allegando installer, `.sig` e `latest.json`: l'app legge `latest.json` da `https://github.com/JaxonRailey/nook/releases/latest/download/latest.json`, e l'URL dell'installer dentro `latest.json` punta all'asset della stessa release. `release/` è ignorata da git: gli installer non vanno nel repository.
 
 ## Icona dell'app
 
@@ -156,7 +156,7 @@ Il logo mostrato nella barra laterale dell'app è disegnato nell'interfaccia (`A
 
 | Segnaposto | Dove | Stato |
 | --- | --- | --- |
-| Endpoint degli aggiornamenti `https://nook-llm.loris-af4.workers.dev/latest.json` | `src-tauri/tauri.conf.json` → `plugins.updater.endpoints` | Definito. È scritto dentro il programma: cambiarlo richiede una nuova build, e le installazioni già fatte continuano a usare il vecchio |
+| Endpoint degli aggiornamenti `https://github.com/JaxonRailey/nook/releases/latest/download/latest.json` | `src-tauri/tauri.conf.json` → `plugins.updater.endpoints` | Definito. È scritto dentro il programma: cambiarlo richiede una nuova build, e le installazioni già fatte continuano a usare il vecchio (le build precedenti a 0.2.0 su GitHub cercavano il sito workers.dev) |
 | Nome del progetto **Nook** | vedi sotto | Definito |
 
 ### Nome del progetto
@@ -186,7 +186,7 @@ Non sono incorporati nell'app: si scaricano dalle release GitHub più recenti (`
 - [ ] `pnpm check` e `cargo check` senza errori
 - [ ] Installer firmato con Authenticode (`Get-AuthenticodeSignature` restituisce `Valid`)
 - [ ] Versione aumentata in `tauri.conf.json`, `Cargo.toml`, `package.json`
-- [ ] Sito aggiornato con `latest.json` e installer della nuova versione
+- [ ] Release GitHub creata con installer, `.sig` e `latest.json` della nuova versione
 - [ ] Provato con un modello reale: caricamento, chat, immagini se supportate, server API, spegnimento
 - [ ] Installer provato su un profilo pulito (senza cartella dati)
 - [ ] Documentazione aggiornata (vedi [README della documentazione](README.md#mantenere-la-documentazione-aggiornata))

@@ -57,7 +57,7 @@ Dettagli in [server-api.md](server-api.md).
 
 ## Aggiornamenti
 
-- "Controllo non riuscito": `latest.json` non è raggiungibile (manca la connessione, o sul sito non è stato caricato; vedi [sviluppo-e-rilascio.md](sviluppo-e-rilascio.md#segnaposto-da-sostituire)).
+- "Controllo non riuscito": `latest.json` non è raggiungibile (manca la connessione, o la release su GitHub non contiene `latest.json`; vedi [sviluppo-e-rilascio.md](sviluppo-e-rilascio.md#segnaposto-da-sostituire)).
 - Un aggiornamento firmato con una chiave diversa da quella incorporata viene rifiutato.
 
 ## Ripristino
