@@ -731,13 +731,27 @@
     display: flex;
     flex-direction: column;
     gap: 12px;
-    padding: 12px 0;
+    padding: 12px 16px 16px;
+    container-type: inline-size;
   }
 
+  /* Eight swatches: the column count is always a divisor of eight, so every row is full. */
   .swatches {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    grid-template-columns: repeat(2, 1fr);
     gap: 10px;
+  }
+
+  @container (min-width: 420px) {
+    .swatches {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  @container (min-width: 840px) {
+    .swatches {
+      grid-template-columns: repeat(8, 1fr);
+    }
   }
 
   .swatches button {

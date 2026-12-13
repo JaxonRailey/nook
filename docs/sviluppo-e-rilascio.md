@@ -56,7 +56,7 @@ Gli aggiornamenti automatici non passano più dal sito ma dalle release di GitHu
 
 La galleria in cima usa schermate reali dell'app in `website/shots/` (`chat`; `pick`, la scelta del modello da caricare, `?pick`; `search`, la scheda Cerca; `models`, i modelli scaricati; `settings`; ciascuna in versione `-dark` e `-light`, scelta in base al tema del visitatore). Sono state generate con `pnpm dev` (dati di esempio di `mock.ts`) a 1180×780 px, scala 2×: per aggiornarle dopo un cambio grafico va ripetuta la cattura con gli stessi nomi. Per `search` conviene far restituire al mock, solo durante la cattura, i soli modelli di esempio (senza le copie numerate usate per provare lo scorrimento), e anche per `pick` conviene non far restituire il logo finto, così compaiono le iniziali.
 
-Il link di download è nei tre elementi con attributo `data-download` (menu, hero, banner finale) e punta a `downloads/Nook_0.2.0_x64-setup.exe`, cioè una copia dell'installer prodotto da `pnpm tauri build` (`src-tauri/target/release/bundle/nsis/`) messa in `website/downloads/`. Ad ogni nuova versione ricopia l'installer e aggiorna il nome del file nei tre `href`. Se preferisci ospitarlo altrove (per esempio una release su GitHub), sostituisci l'`href` con l'URL reale.
+Il link di download è nei tre elementi con attributo `data-download` (menu, hero, banner finale) e punta alla pagina dell'ultima release di GitHub (`https://github.com/JaxonRailey/nook/releases/latest`), quindi non va cambiato a ogni versione; aggiorna solo il testo "Versione X.Y.Z" nella riga `meta`.
 
 ## Build di rilascio
 
@@ -126,13 +126,13 @@ All'avvio l'app controlla l'endpoint `plugins.updater.endpoints` e, a richiesta,
 
 ```json
 {
-  "version": "0.2.0",
+  "version": "0.2.1",
   "notes": "Cosa cambia",
   "pub_date": "2026-11-20T10:00:00Z",
   "platforms": {
     "windows-x86_64": {
       "signature": "<contenuto del file .sig>",
-      "url": "https://…/Nook_0.2.0_x64-setup.exe"
+      "url": "https://…/Nook_0.2.1_x64-setup.exe"
     }
   }
 }
